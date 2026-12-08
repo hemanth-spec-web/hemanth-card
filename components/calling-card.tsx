@@ -20,6 +20,26 @@ export function CallingCard() {
         <p className="font-medium text-primary-foreground">{profile.goal}</p>
       </div>
 
+      <section
+        aria-labelledby="highlights-heading"
+        className="flex flex-col gap-3 border-t border-primary-foreground/20 pt-6"
+      >
+        <h2
+          id="highlights-heading"
+          className="text-sm font-medium uppercase tracking-wide text-primary-foreground/70"
+        >
+          Highlights
+        </h2>
+        <ul className="flex flex-col gap-2 text-base leading-relaxed text-primary-foreground/90">
+          {profile.highlights.map((highlight) => (
+            <li key={highlight} className="flex gap-3">
+              <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary-foreground/70" />
+              <span className="text-pretty">{highlight}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <ContactList contacts={profile.contacts} />
     </article>
   )
